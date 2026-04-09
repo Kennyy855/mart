@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniMart — Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0D0F14" stroke-width="2.5" stroke-linecap="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </div>
+    <div class="logo-name">MiniMart</div>
+    <div class="logo-sub">INVENTORY OS · v2.0</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item" onclick="location.href='dashboard.html'">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+      </svg>
+      Dashboard
+    </div>
+    <div class="nav-item active">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+      </svg>
+      Products
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+        <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+        <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+      </svg>
+      Inventory
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Operations</div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      Purchase Orders
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+      </svg>
+      Sales & POS
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      Suppliers
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Intelligence</div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      AI Forecast
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+      </svg>
+      Alerts
+      <span class="nav-badge">4</span>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar">SR</div>
+      <div>
+        <div class="user-name">Sokha Rith</div>
+        <div class="user-role">Store Manager</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="page-title">Products</div>
+    <div class="page-date" id="current-datetime">WED, 09 APR 2026 · 09:42</div>
+    <div style="flex:1"></div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      Search...
+    </div>
+    <div class="icon-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+      </svg>
+      <div class="notif-dot"></div>
+    </div>
+  </header>
+
+  <!-- PRODUCTS WRAP -->
+  <div class="products-wrap">
+
+    <!-- SUB-NAV TABS -->
+    <nav class="sub-nav">
+      <div class="sub-tab active" data-tab="list" onclick="switchTab('list')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+          <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+        </svg>
+        Product List
+        <span class="sub-tab-count">12</span>
+      </div>
+      <div class="sub-tab" data-tab="add" onclick="switchTab('add');initForm()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add / Edit
+      </div>
+      <div class="sub-tab" data-tab="categories" onclick="switchTab('categories')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>
+        </svg>
+        Categories
+        <span class="sub-tab-count">6</span>
+      </div>
+      <div class="sub-tab" data-tab="barcode" onclick="switchTab('barcode')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/>
+          <rect x="3" y="16" width="5" height="5"/><line x1="16" y1="16" x2="21" y2="21"/>
+          <line x1="21" y1="16" x2="16" y2="21"/>
+        </svg>
+        Barcode Lookup
+      </div>
+    </nav>
+
+    <!-- ══ PANEL: PRODUCT LIST ══ -->
+    <div id="panel-list" class="tab-panel active">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" placeholder="Search by name, SKU, or category…" oninput="handleSearch(this.value)">
+        </div>
+
+        <!-- Category filter -->
+        <div class="filter-pill active" data-filter="cat" data-val="all" onclick="setFilter('cat','all')">All</div>
+        <div class="filter-pill" data-filter="cat" data-val="Beverages" onclick="setFilter('cat','Beverages')">🥤 Beverages</div>
+        <div class="filter-pill" data-filter="cat" data-val="Snacks"    onclick="setFilter('cat','Snacks')">🍿 Snacks</div>
+        <div class="filter-pill" data-filter="cat" data-val="Dairy"     onclick="setFilter('cat','Dairy')">🥛 Dairy</div>
+
+        <div class="toolbar-spacer"></div>
+
+        <!-- Status filter -->
+        <div class="filter-pill active" data-filter="status" data-val="all"      onclick="setFilter('status','all')">All status</div>
+        <div class="filter-pill" data-filter="status" data-val="low"      onclick="setFilter('status','low')">⚠ Low</div>
+        <div class="filter-pill" data-filter="status" data-val="critical" onclick="setFilter('status','critical')">🔴 Critical</div>
+
+        <button class="btn btn-primary" onclick="switchTab('add');initForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Product
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="product-table-wrap">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th class="sortable" onclick="setSort('name')">Product <span class="sort-icon asc" data-col="name"></span></th>
+              <th>Category</th>
+              <th class="sortable" onclick="setSort('abc')">Grade <span class="sort-icon none" data-col="abc"></span></th>
+              <th class="sortable" onclick="setSort('price')">Price <span class="sort-icon none" data-col="price"></span></th>
+              <th class="sortable" onclick="setSort('qty')">Stock <span class="sort-icon none" data-col="qty"></span></th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="product-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <div class="page-info" id="page-info">Showing 1–8 of 12 products</div>
+        <div style="display:flex;gap:4px" id="page-btns"></div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: ADD / EDIT ══ -->
+    <div id="panel-add" class="tab-panel">
+      <div class="toolbar" style="justify-content:space-between">
+        <div style="font-size:14px;font-weight:700" id="form-heading">Add New Product</div>
+        <button class="btn btn-ghost" onclick="switchTab('list')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to list
+        </button>
+      </div>
+
+      <div class="form-layout">
+        <!-- Left: form fields -->
+        <div class="form-main">
+
+          <!-- Basic Info -->
+          <div class="form-section">
+            <div class="form-section-title">Basic Information</div>
+            <div class="form-grid-2">
+              <div class="form-field full">
+                <label class="field-label">Product name <span class="required">*</span></label>
+                <input class="field-input" id="f-name" type="text" placeholder="e.g. Mineral Water 500ml">
+              </div>
+              <div class="form-field">
+                <label class="field-label">Category <span class="required">*</span></label>
+                <select class="field-select" id="f-cat">
+                  <option value="">Select category…</option>
+                  <option>Beverages</option>
+                  <option>Snacks</option>
+                  <option>Dairy</option>
+                  <option>Household</option>
+                  <option>Bakery</option>
+                  <option>Frozen</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="field-label">ABC Grade</label>
+                <select class="field-select" id="f-abc">
+                  <option value="A">A — High priority (top 80% revenue)</option>
+                  <option value="B">B — Medium priority (next 15%)</option>
+                  <option value="C">C — Low priority (bottom 5%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Icon -->
+          <div class="form-section">
+            <div class="form-section-title">Product Icon</div>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px">
+              <div style="font-size:40px;width:60px;height:60px;background:var(--bg3);border-radius:14px;display:flex;align-items:center;justify-content:center" id="selected-emoji">📦</div>
+              <div style="font-size:12px;color:var(--muted)">Pick an emoji below to represent this product</div>
+            </div>
+            <div class="emoji-grid">
+              <div class="emoji-opt" data-emoji="💧" onclick="selectEmoji(this,'💧')">💧</div>
+              <div class="emoji-opt" data-emoji="🥤" onclick="selectEmoji(this,'🥤')">🥤</div>
+              <div class="emoji-opt" data-emoji="🍊" onclick="selectEmoji(this,'🍊')">🍊</div>
+              <div class="emoji-opt" data-emoji="🥛" onclick="selectEmoji(this,'🥛')">🥛</div>
+              <div class="emoji-opt" data-emoji="🧴" onclick="selectEmoji(this,'🧴')">🧴</div>
+              <div class="emoji-opt" data-emoji="🍜" onclick="selectEmoji(this,'🍜')">🍜</div>
+              <div class="emoji-opt" data-emoji="🥔" onclick="selectEmoji(this,'🥔')">🥔</div>
+              <div class="emoji-opt" data-emoji="🍞" onclick="selectEmoji(this,'🍞')">🍞</div>
+              <div class="emoji-opt" data-emoji="🧀" onclick="selectEmoji(this,'🧀')">🧀</div>
+              <div class="emoji-opt" data-emoji="🫙" onclick="selectEmoji(this,'🫙')">🫙</div>
+              <div class="emoji-opt" data-emoji="🍪" onclick="selectEmoji(this,'🍪')">🍪</div>
+              <div class="emoji-opt" data-emoji="🧊" onclick="selectEmoji(this,'🧊')">🧊</div>
+              <div class="emoji-opt" data-emoji="🍿" onclick="selectEmoji(this,'🍿')">🍿</div>
+              <div class="emoji-opt" data-emoji="🥚" onclick="selectEmoji(this,'🥚')">🥚</div>
+              <div class="emoji-opt" data-emoji="🧃" onclick="selectEmoji(this,'🧃')">🧃</div>
+              <div class="emoji-opt selected" data-emoji="📦" onclick="selectEmoji(this,'📦')">📦</div>
+            </div>
+          </div>
+
+          <!-- Barcode -->
+          <div class="form-section">
+            <div class="form-section-title">Barcode / SKU</div>
+            <div class="form-field">
+              <label class="field-label">Barcode number <span class="required">*</span></label>
+              <div class="barcode-field">
+                <input class="field-input" id="f-sku" type="text" placeholder="e.g. 8850001001" style="font-family:var(--mono);letter-spacing:.1em">
+                <button class="barcode-generate" onclick="generateSKU()">Auto-generate</button>
+              </div>
+              <div class="field-hint">Must be unique. Scan or type the barcode printed on the product.</div>
+            </div>
+          </div>
+
+          <!-- Pricing -->
+          <div class="form-section">
+            <div class="form-section-title">Pricing</div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label class="field-label">Selling price <span class="required">*</span></label>
+                <div class="field-input-icon">
+                  <span class="icon-prefix">$</span>
+                  <input class="field-input" id="f-price" type="number" step="0.01" placeholder="0.00" oninput="updateStockPreview()">
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Cost price</label>
+                <div class="field-input-icon">
+                  <span class="icon-prefix">$</span>
+                  <input class="field-input" id="f-cost" type="number" step="0.01" placeholder="0.00">
+                </div>
+                <div class="field-hint">Used to calculate profit margin.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stock Settings -->
+          <div class="form-section">
+            <div class="form-section-title">Stock Settings</div>
+            <div class="form-grid-3">
+              <div class="form-field">
+                <label class="field-label">Max stock qty</label>
+                <input class="field-input" id="f-max" type="number" placeholder="e.g. 200" oninput="updateStockPreview()">
+                <div class="field-hint">Total shelf + backroom capacity.</div>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Reorder point</label>
+                <input class="field-input" id="f-reorder" type="number" placeholder="e.g. 50" oninput="updateStockPreview()">
+                <div class="field-hint">Trigger alert below this qty.</div>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Reorder quantity</label>
+                <input class="field-input" id="f-reorderqty" type="number" placeholder="e.g. 200" oninput="updateStockPreview()">
+                <div class="field-hint">How many to order each time.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: preview -->
+        <div class="form-side">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px">Stock Preview</div>
+
+          <div class="stock-preview">
+            <div class="stock-preview-header">Inventory settings</div>
+            <div class="stock-preview-row"><span class="sp-label">Max capacity</span><span class="sp-val" id="prev-max">—</span></div>
+            <div class="stock-preview-row"><span class="sp-label">Reorder point</span><span class="sp-val" id="prev-reorder">—</span></div>
+            <div class="stock-preview-row"><span class="sp-label">Reorder qty</span><span class="sp-val" id="prev-rqty">—</span></div>
+            <div class="stock-preview-row"><span class="sp-label">Max stock value</span><span class="sp-val" id="prev-value">—</span></div>
+          </div>
+
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;margin-top:20px">Tips</div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="background:var(--teal-dim);border:1px solid rgba(0,212,160,.2);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--teal)">
+              <strong style="display:block;margin-bottom:4px">A-items</strong>
+              Set reorder point at 25–30% of max qty. These sell fast and need tight control.
+            </div>
+            <div style="background:var(--purple-dim);border:1px solid rgba(139,127,255,.2);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--purple)">
+              <strong style="display:block;margin-bottom:4px">B-items</strong>
+              Reorder point at 20–25% of max. Check weekly.
+            </div>
+            <div style="background:var(--amber-dim);border:1px solid rgba(245,166,35,.2);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--amber)">
+              <strong style="display:block;margin-bottom:4px">C-items</strong>
+              Reorder point at 15–20% of max. Order less frequently.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form actions -->
+      <div class="form-actions">
+        <button class="btn btn-danger" id="delete-btn" style="display:none" onclick="confirmDelete(state.editingId)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+          Delete product
+        </button>
+        <div style="flex:1"></div>
+        <button class="btn btn-ghost" onclick="switchTab('list')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProduct()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+          Save Product
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: CATEGORIES ══ -->
+    <div id="panel-categories" class="tab-panel">
+      <div class="toolbar">
+        <div style="font-size:13px;font-weight:700">Manage Categories</div>
+        <div class="toolbar-spacer"></div>
+        <button class="btn btn-primary" onclick="openModal('modal-cat')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Category
+        </button>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+
+    <!-- ══ PANEL: BARCODE LOOKUP ══ -->
+    <div id="panel-barcode" class="tab-panel">
+      <div class="toolbar">
+        <div style="font-size:13px;font-weight:700">Barcode Lookup</div>
+      </div>
+      <div class="barcode-lookup-wrap">
+
+        <div class="barcode-scanner-box">
+          <div class="barcode-scanner-top">
+            <div class="barcode-scanner-title">Look up a product by barcode</div>
+            <div class="barcode-scanner-sub">Type or scan the barcode to instantly find product details and stock levels.</div>
+          </div>
+
+          <div class="barcode-input-big">
+            <input id="barcode-input" type="text" inputmode="numeric" placeholder="Scan or type barcode number…"
+              style="letter-spacing:.1em;font-family:var(--mono)"
+              onkeydown="if(event.key==='Enter')doLookup()">
+            <button class="btn btn-primary" onclick="doLookup()" style="padding:13px 20px;font-size:13px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Search
+            </button>
+          </div>
+
+          <div class="lookup-result">
+            <!-- Empty state -->
+            <div class="lookup-empty" id="lookup-empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <rect x="3" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/>
+                <rect x="3" y="16" width="5" height="5"/><line x1="16" y1="16" x2="21" y2="21"/>
+                <line x1="21" y1="16" x2="16" y2="21"/>
+              </svg>
+              <p>Enter a barcode number above to search</p>
+            </div>
+
+            <!-- Product result -->
+            <div class="lookup-product" id="lookup-result-product">
+              <div class="lookup-product-card">
+                <div class="lookup-product-header">
+                  <div class="lookup-emoji" id="lk-emoji">📦</div>
+                  <div>
+                    <div class="lookup-name" id="lk-name">—</div>
+                    <div class="lookup-meta" id="lk-meta">—</div>
+                  </div>
+                  <div style="margin-left:auto">
+                    <span class="status-badge status-ok" id="lk-status">OK</span>
+                  </div>
+                </div>
+                <div class="lookup-stats">
+                  <div class="lookup-stat">
+                    <div class="lookup-stat-val" id="lk-qty" style="color:var(--teal)">—</div>
+                    <div class="lookup-stat-lbl">In stock</div>
+                  </div>
+                  <div class="lookup-stat">
+                    <div class="lookup-stat-val" id="lk-price" style="color:var(--amber)">—</div>
+                    <div class="lookup-stat-lbl">Price</div>
+                  </div>
+                  <div class="lookup-stat">
+                    <div class="lookup-stat-val" id="lk-abc" style="color:var(--purple)">—</div>
+                    <div class="lookup-stat-lbl">ABC grade</div>
+                  </div>
+                  <div class="lookup-stat">
+                    <div class="lookup-stat-val" id="lk-reorder" style="color:var(--coral)">—</div>
+                    <div class="lookup-stat-lbl">Reorder pt.</div>
+                  </div>
+                </div>
+                <div class="lookup-actions">
+                  <button class="btn btn-primary" onclick="openEdit(PRODUCTS.find(p=>p.sku===state.lookupCode)?.id)" style="font-size:12px;padding:8px 14px">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="13" height="13"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Edit product
+                  </button>
+                  <button class="btn btn-ghost" style="font-size:12px;padding:8px 14px" onclick="document.getElementById('barcode-input').value='';document.getElementById('lookup-result-product').classList.remove('show');document.getElementById('lookup-empty').style.display='flex';document.getElementById('lookup-empty').querySelector('p').textContent='Enter a barcode number above to search'">
+                    Clear
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick lookup shortcuts -->
+        <div class="recent-lookups">
+          <div class="recent-title">Quick lookup — try these barcodes</div>
+          <div class="recent-item" onclick="lookupBarcode('8850003001')">
+            <div class="recent-item-emoji">🥛</div>
+            <div class="recent-item-name">Fresh Milk 1L</div>
+            <div class="recent-item-code">8850003001</div>
+          </div>
+          <div class="recent-item" onclick="lookupBarcode('8850001001')">
+            <div class="recent-item-emoji">💧</div>
+            <div class="recent-item-name">Mineral Water 500ml</div>
+            <div class="recent-item-code">8850001001</div>
+          </div>
+          <div class="recent-item" onclick="lookupBarcode('8850001002')">
+            <div class="recent-item-emoji">🥤</div>
+            <div class="recent-item-name">Cola 325ml Can</div>
+            <div class="recent-item-code">8850001002</div>
+          </div>
+          <div class="recent-item" onclick="lookupBarcode('8850002004')">
+            <div class="recent-item-emoji">🍜</div>
+            <div class="recent-item-name">Instant Noodles</div>
+            <div class="recent-item-code">8850002004</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end products-wrap -->
+</main>
+
+<!-- ══ MODAL: DELETE CONFIRM ══ -->
+<div class="modal-backdrop" id="modal-delete">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Delete Product</div>
+      <div class="modal-close" onclick="closeModal('modal-delete')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--dim);line-height:1.7">
+        Are you sure you want to delete <strong id="delete-modal-name" style="color:var(--text)">this product</strong>?
+        This will also remove all associated batch and scan records. This action cannot be undone.
+      </p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-delete')">Cancel</button>
+      <button class="btn btn-danger" onclick="closeModal('modal-delete');showToast('Product deleted','success')">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: CATEGORY ══ -->
+<div class="modal-backdrop" id="modal-cat">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-cat-title">Add Category</div>
+      <div class="modal-close" onclick="closeModal('modal-cat')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px">
+      <div class="form-field">
+        <label class="field-label">Category name <span class="required">*</span></label>
+        <input class="field-input" id="cat-name-input" type="text" placeholder="e.g. Frozen Foods">
+      </div>
+      <div class="form-field">
+        <label class="field-label">Description</label>
+        <input class="field-input" id="cat-desc-input" type="text" placeholder="Short description…">
+      </div>
+      <div class="form-field">
+        <label class="field-label">Emoji icon</label>
+        <input class="field-input" id="cat-emoji-input" type="text" placeholder="e.g. 🧊" style="font-size:20px;max-width:80px">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-cat')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-cat');showToast('Category saved','success')">Save Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span class="toast-msg">Saved</span>
+</div>
+
+<script src="dashboard.js"></script>
+<script src="product.js"></script>
+</body>
+</html>

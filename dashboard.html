@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniMart — Inventory Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0D0F14" stroke-width="2.5" stroke-linecap="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </div>
+    <div class="logo-name">MiniMart</div>
+    <div class="logo-sub">INVENTORY OS · v2.0</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item active">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+      </svg>
+      Dashboard
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+      </svg>
+      Products
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+        <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+        <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+      </svg>
+      Inventory
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Operations</div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      Purchase Orders
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+      </svg>
+      Sales & POS
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      Suppliers
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Intelligence</div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      AI Forecast
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+      </svg>
+      Alerts
+      <span class="nav-badge">4</span>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar">SR</div>
+      <div>
+        <div class="user-name">Sokha Rith</div>
+        <div class="user-role">Store Manager</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="page-title">Dashboard</div>
+    <div class="page-date" id="current-datetime">WED, 09 APR 2026 · 09:42</div>
+    <div style="flex:1"></div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      Search products...
+    </div>
+    <div class="icon-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+      </svg>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="icon-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- KPI ROW -->
+    <div class="kpi-row">
+      <div class="kpi-card c-teal">
+        <div class="kpi-top">
+          <div class="kpi-icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+          </div>
+          <span class="kpi-change up">+12.4%</span>
+        </div>
+        <div class="kpi-val">$4,820</div>
+        <div class="kpi-label">Revenue today</div>
+      </div>
+
+      <div class="kpi-card c-purple">
+        <div class="kpi-top">
+          <div class="kpi-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+            </svg>
+          </div>
+          <span class="kpi-change warn">-3 items</span>
+        </div>
+        <div class="kpi-val">1,248</div>
+        <div class="kpi-label">Total SKUs in stock</div>
+      </div>
+
+      <div class="kpi-card c-amber">
+        <div class="kpi-top">
+          <div class="kpi-icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <span class="kpi-change warn">7 items</span>
+        </div>
+        <div class="kpi-val">23</div>
+        <div class="kpi-label">Expiring in 30 days</div>
+      </div>
+
+      <div class="kpi-card c-coral">
+        <div class="kpi-top">
+          <div class="kpi-icon coral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <span class="kpi-change down">needs restock</span>
+        </div>
+        <div class="kpi-val">8</div>
+        <div class="kpi-label">Low stock alerts</div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Sales Chart + Expiry Alerts -->
+    <div class="grid-3">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Weekly Revenue</div>
+            <div class="panel-sub">Last 7 days — all shops combined</div>
+          </div>
+          <div class="panel-action">View report →</div>
+        </div>
+        <div class="chart-wrap">
+          <div class="bar-chart">
+            <div class="bar-col"><div class="bar-val">2.1k</div><div class="bar teal" style="height:55%;animation-delay:.1s"></div><div class="bar-lbl">Mon</div></div>
+            <div class="bar-col"><div class="bar-val">3.4k</div><div class="bar teal" style="height:72%;animation-delay:.15s"></div><div class="bar-lbl">Tue</div></div>
+            <div class="bar-col"><div class="bar-val">2.8k</div><div class="bar teal" style="height:62%;animation-delay:.2s"></div><div class="bar-lbl">Wed</div></div>
+            <div class="bar-col"><div class="bar-val">4.1k</div><div class="bar purple" style="height:85%;animation-delay:.25s"></div><div class="bar-lbl">Thu</div></div>
+            <div class="bar-col"><div class="bar-val">5.2k</div><div class="bar purple" style="height:100%;animation-delay:.3s"></div><div class="bar-lbl">Fri</div></div>
+            <div class="bar-col"><div class="bar-val">4.8k</div><div class="bar teal" style="height:92%;animation-delay:.35s"></div><div class="bar-lbl">Sat</div></div>
+            <div class="bar-col"><div class="bar-val">4.8k</div><div class="bar teal" style="height:92%;animation-delay:.4s"></div><div class="bar-lbl">Sun</div></div>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--teal)">$27.4k</div><div class="mini-stat-lbl">Week total</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--purple)">348</div><div class="mini-stat-lbl">Transactions</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--amber)">$78.7</div><div class="mini-stat-lbl">Avg. basket</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Expiry Alerts</div><div class="panel-sub">Items expiring soon</div></div>
+          <div class="panel-action">All alerts →</div>
+        </div>
+        <div class="alert-list">
+          <div class="alert-item"><div class="alert-dot critical"></div><div style="flex:1"><div class="alert-name">Fresh Milk 1L · Batch #041</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono)">Qty: 18 units</div></div><div class="alert-days critical">3 days</div></div>
+          <div class="alert-item"><div class="alert-dot critical"></div><div style="flex:1"><div class="alert-name">Yogurt 200g · Batch #038</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono)">Qty: 24 units</div></div><div class="alert-days critical">5 days</div></div>
+          <div class="alert-item"><div class="alert-dot warning"></div><div style="flex:1"><div class="alert-name">Bread Loaf · Batch #045</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono)">Qty: 12 units</div></div><div class="alert-days warning">14 days</div></div>
+          <div class="alert-item"><div class="alert-dot warning"></div><div style="flex:1"><div class="alert-name">Orange Juice 1L · Batch #039</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono)">Qty: 9 units</div></div><div class="alert-days warning">18 days</div></div>
+          <div class="alert-item"><div class="alert-dot info"></div><div style="flex:1"><div class="alert-name">Cheese Slices 200g · Batch #036</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono)">Qty: 30 units</div></div><div class="alert-days info">26 days</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3: Stock Table + Supplier -->
+    <div class="grid-3">
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Product Stock Levels</div><div class="panel-sub">ABC graded · sorted by priority</div></div>
+          <div class="panel-action">Full inventory →</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Grade</th><th>Stock</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><div class="td-name">Mineral Water 500ml</div><div class="td-sub">Beverages · #8850001001</div></td><td><span class="badge badge-a">A</span></td><td><div class="stock-bar-wrap"><div class="stock-bar-bg"><div class="stock-bar-fill" style="width:80%;background:var(--teal)"></div></div><div class="stock-val">160 / 200</div></div></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><div class="td-name">Cola 325ml Can</div><div class="td-sub">Beverages · #8850001002</div></td><td><span class="badge badge-a">A</span></td><td><div class="stock-bar-wrap"><div class="stock-bar-bg"><div class="stock-bar-fill" style="width:25%;background:var(--amber)"></div></div><div class="stock-val">30 / 120</div></div></td><td><span class="badge badge-low">LOW</span></td></tr>
+              <tr><td><div class="td-name">Potato Chips 60g</div><div class="td-sub">Snacks · #8850002001</div></td><td><span class="badge badge-b">B</span></td><td><div class="stock-bar-wrap"><div class="stock-bar-bg"><div class="stock-bar-fill" style="width:60%;background:var(--teal)"></div></div><div class="stock-val">48 / 80</div></div></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><div class="td-name">Fresh Milk 1L</div><div class="td-sub">Dairy · #8850003001</div></td><td><span class="badge badge-a">A</span></td><td><div class="stock-bar-wrap"><div class="stock-bar-bg"><div class="stock-bar-fill" style="width:10%;background:var(--coral)"></div></div><div class="stock-val">6 / 60</div></div></td><td><span class="badge badge-critical">CRITICAL</span></td></tr>
+              <tr><td><div class="td-name">Dish Soap 500ml</div><div class="td-sub">Household · #8850004001</div></td><td><span class="badge badge-c">C</span></td><td><div class="stock-bar-wrap"><div class="stock-bar-bg"><div class="stock-bar-fill" style="width:70%;background:var(--teal)"></div></div><div class="stock-val">28 / 40</div></div></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><div class="td-name">Instant Noodles</div><div class="td-sub">Snacks · #8850002004</div></td><td><span class="badge badge-a">A</span></td><td><div class="stock-bar-wrap"><div class="stock-bar-bg"><div class="stock-bar-fill" style="width:18%;background:var(--amber)"></div></div><div class="stock-val">18 / 100</div></div></td><td><span class="badge badge-low">LOW</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Supplier Performance</div><div class="panel-sub">On-time · rejection · lead time</div></div>
+          <div class="panel-action">Details →</div>
+        </div>
+        <div class="supplier-list">
+          <div class="supplier-item"><div class="supplier-top"><div class="supplier-name">Fresh Foods Co.</div><div class="supplier-score" style="color:var(--teal)">96%</div></div><div class="score-bar-bg"><div class="score-bar-fill" style="width:96%;background:var(--teal)"></div></div><div class="score-meta"><span>On-time: <b>98%</b></span><span>Reject: <b>1.2%</b></span><span>Lead: <b>2.1d</b></span></div></div>
+          <div class="supplier-item"><div class="supplier-top"><div class="supplier-name">Metro Wholesale</div><div class="supplier-score" style="color:var(--purple)">81%</div></div><div class="score-bar-bg"><div class="score-bar-fill" style="width:81%;background:var(--purple)"></div></div><div class="score-meta"><span>On-time: <b>84%</b></span><span>Reject: <b>3.5%</b></span><span>Lead: <b>3.8d</b></span></div></div>
+          <div class="supplier-item"><div class="supplier-top"><div class="supplier-name">Daily Supplies</div><div class="supplier-score" style="color:var(--amber)">67%</div></div><div class="score-bar-bg"><div class="score-bar-fill" style="width:67%;background:var(--amber)"></div></div><div class="score-meta"><span>On-time: <b>70%</b></span><span>Reject: <b>6.1%</b></span><span>Lead: <b>5.2d</b></span></div></div>
+        </div>
+        <div style="border-top:1px solid var(--border)">
+          <div class="panel-head" style="padding:12px 20px 8px"><div class="panel-title" style="font-size:12px">ABC Stock Distribution</div></div>
+          <div class="donut-wrap">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="30" fill="none" stroke="var(--bg3)" stroke-width="12"/>
+              <circle cx="40" cy="40" r="30" fill="none" stroke="var(--teal)"   stroke-width="12" stroke-dasharray="150.8 188.5" stroke-dashoffset="47"     stroke-linecap="round" transform="rotate(-90 40 40)"/>
+              <circle cx="40" cy="40" r="30" fill="none" stroke="var(--purple)" stroke-width="12" stroke-dasharray="56.5 188.5"  stroke-dashoffset="-103.8" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+              <circle cx="40" cy="40" r="30" fill="none" stroke="var(--amber)"  stroke-width="12" stroke-dasharray="18.8 188.5"  stroke-dashoffset="-160.3" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+              <text x="40" y="44" text-anchor="middle" font-size="11" font-family="'JetBrains Mono',monospace" font-weight="700" fill="var(--text)">1248</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div><span style="color:var(--dim)">A-items</span><span class="legend-pct" style="color:var(--teal)">80%</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div><span style="color:var(--dim)">B-items</span><span class="legend-pct" style="color:var(--purple)">15%</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div><span style="color:var(--dim)">C-items</span><span class="legend-pct" style="color:var(--amber)">5%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 4: AI Forecast + Recent POs -->
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">AI Demand Forecast</div><div class="panel-sub">Next 4 weeks · Prophet model</div></div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite"></div>
+            <span style="font-size:10px;color:var(--teal);font-family:var(--mono)">LIVE</span>
+          </div>
+        </div>
+        <div style="padding:16px 20px">
+          <table style="width:100%">
+            <thead>
+              <tr>
+                <th style="padding:8px 0;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;text-align:left;border-bottom:1px solid var(--border)">Product</th>
+                <th style="padding:8px 0;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;text-align:right;border-bottom:1px solid var(--border)">Wk 1</th>
+                <th style="padding:8px 0;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;text-align:right;border-bottom:1px solid var(--border)">Wk 2</th>
+                <th style="padding:8px 0;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;text-align:right;border-bottom:1px solid var(--border)">Wk 3</th>
+                <th style="padding:8px 0;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;text-align:right;border-bottom:1px solid var(--border)">Suggest reorder</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 0;font-size:12px;font-weight:600">Mineral Water</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">210</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">195</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">220</td><td style="padding:10px 0;text-align:right"><span class="badge badge-ok">200 units</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 0;font-size:12px;font-weight:600">Cola 325ml</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">98</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">112</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">105</td><td style="padding:10px 0;text-align:right"><span class="badge badge-low">120 units</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 0;font-size:12px;font-weight:600">Fresh Milk 1L</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">55</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">58</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">61</td><td style="padding:10px 0;text-align:right"><span class="badge badge-critical">60 units !</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 0;font-size:12px;font-weight:600">Instant Noodles</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">82</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">79</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">88</td><td style="padding:10px 0;text-align:right"><span class="badge badge-low">100 units</span></td></tr>
+              <tr><td style="padding:10px 0;font-size:12px;font-weight:600">Potato Chips</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">44</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">41</td><td style="padding:10px 0;font-size:11px;font-family:var(--mono);text-align:right;color:var(--dim)">47</td><td style="padding:10px 0;text-align:right"><span class="badge badge-ok">80 units</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Recent Purchase Orders</div><div class="panel-sub">Latest procurement activity</div></div>
+          <div class="panel-action">New PO +</div>
+        </div>
+        <div style="padding:8px 0">
+          <div data-po-row style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s"><div style="width:36px;height:36px;border-radius:9px;background:var(--teal-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div><div style="flex:1"><div style="font-size:12px;font-weight:600">PO-2026-041 · Fresh Foods Co.</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:2px">4 items · $1,240 · Apr 06</div></div><span class="badge badge-ok">Received</span></div>
+          <div data-po-row style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s"><div style="width:36px;height:36px;border-radius:9px;background:var(--amber-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div><div style="flex:1"><div style="font-size:12px;font-weight:600">PO-2026-042 · Metro Wholesale</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:2px">7 items · $2,890 · Apr 07</div></div><span class="badge badge-low">In Transit</span></div>
+          <div data-po-row style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s"><div style="width:36px;height:36px;border-radius:9px;background:var(--purple-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div><div style="flex:1"><div style="font-size:12px;font-weight:600">PO-2026-043 · Daily Supplies</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:2px">3 items · $580 · Apr 08</div></div><span class="badge badge-b">Pending</span></div>
+          <div data-po-row style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s"><div style="width:36px;height:36px;border-radius:9px;background:var(--coral-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div><div style="flex:1"><div style="font-size:12px;font-weight:600">PO-2026-039 · Fresh Foods Co.</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:2px">2 items · $320 · Apr 03</div></div><span class="badge badge-critical">Rejected</span></div>
+          <div data-po-row style="display:flex;align-items:center;gap:12px;padding:12px 20px;cursor:pointer;transition:background .15s"><div style="width:36px;height:36px;border-radius:9px;background:var(--green-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div><div style="flex:1"><div style="font-size:12px;font-weight:600">PO-2026-038 · Metro Wholesale</div><div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:2px">5 items · $1,750 · Apr 01</div></div><span class="badge badge-ok">Received</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
